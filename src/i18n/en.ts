@@ -216,6 +216,7 @@ export const en: Translations = {
     question: "DO YOU THINK YOUR\nCOMPANY'S MARKETING\nCOULD BE\nBETTER?",
     cta: "WRITE ME AND LET'S FIND OUT TOGETHER",
     directLabel: 'Find me on',
+    tagline: 'A Tudela native searching for a place in the world. Still searching...',
     footer: `© ${new Date().getFullYear()} Ignacio Goñi González. All rights reserved.`,
     location: 'Madrid / Spain',
     languageLabel: 'Language',

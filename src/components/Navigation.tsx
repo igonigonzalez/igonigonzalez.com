@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { useActiveSection } from '@/hooks/useActiveSection'
+import { useFooterVisible } from '@/hooks/useFooterVisible'
 import { useLanguage } from '@/i18n/LanguageContext'
 import { cn } from '@/lib/utils'
 
@@ -11,6 +12,7 @@ const socialLinks = [
 
 export function Navigation() {
   const activeSection = useActiveSection()
+  const footerVisible = useFooterVisible()
   const { t, locale } = useLanguage()
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
 
@@ -87,7 +89,7 @@ export function Navigation() {
         </div>
       </div>
 
-      <nav className="hidden md:block fixed bottom-0 right-0 z-50 p-6 md:p-10">
+      <nav className={cn('hidden md:block fixed bottom-0 right-0 z-50 p-6 md:p-10 transition-[opacity,visibility] duration-300', footerVisible && 'opacity-0 invisible')}>
         <div className="flex flex-col items-end gap-3">
           {navItems.map((item) => (
             <button

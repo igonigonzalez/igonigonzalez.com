@@ -71,7 +71,12 @@ export function Contact() {
               <span key={i}>{line}{i < questionLines.length - 1 && <br />}</span>
             ))}
           </h3>
-          <p className="text-sm text-gray-500 tracking-widest uppercase">{t.contact.cta}</p>
+          <a
+            href="mailto:ignacio@yamato.digital"
+            className="inline-block text-sm text-gray-500 hover:text-white tracking-widest uppercase underline decoration-gray-700 underline-offset-8 transition-colors duration-300"
+          >
+            {t.contact.cta}
+          </a>
         </motion.div>
 
         <div className="space-y-0 max-w-2xl">
@@ -94,9 +99,13 @@ export function Contact() {
           <div className="border-t border-gray-800" />
         </div>
 
-        <motion.div {...fadeInUp} className="mt-16 lg:mt-24 pt-12 lg:pt-16 border-t border-gray-800">
-          <p className="text-sm text-gray-500 mb-6 lg:mb-8 tracking-widest uppercase">{t.contact.directLabel}</p>
-          <div className="flex items-center gap-6 md:gap-8">
+        <motion.footer
+          {...fadeInUp}
+          className="mt-36 lg:mt-52"
+        >
+          <p className="mb-10 lg:mb-12 text-center text-2xl lg:text-3xl font-light italic leading-snug text-white text-balance">{t.contact.tagline}</p>
+
+          <div role="group" aria-label={t.contact.directLabel} className="mb-16 lg:mb-20 flex items-center justify-center gap-6 md:gap-8">
             {socialLinks.map((social) => {
               const { Icon } = social
               return (
@@ -113,33 +122,29 @@ export function Contact() {
               )
             })}
           </div>
-        </motion.div>
 
+          <div className="relative flex flex-col lg:flex-row justify-between items-center gap-4">
+            <p className="text-center text-xs text-gray-600">{t.contact.footer}</p>
 
-        <motion.footer
-          {...fadeInUp}
-          className="mt-24 lg:mt-32 pt-8 border-t border-gray-900 relative flex flex-col md:flex-row justify-between items-center gap-4"
-        >
-          <p className="text-xs text-gray-600">{t.contact.footer}</p>
+            {/* Language Selector - Centered */}
+            <div className="flex items-center gap-4 lg:absolute lg:left-1/2 lg:-translate-x-1/2">
+              <Link
+                to="/"
+                className={`text-xs uppercase tracking-widest transition-colors ${locale === 'es' ? 'text-white' : 'text-gray-600 hover:text-gray-400'}`}
+              >
+                ES
+              </Link>
+              <span className="text-gray-700">|</span>
+              <Link
+                to="/en"
+                className={`text-xs uppercase tracking-widest transition-colors ${locale === 'en' ? 'text-white' : 'text-gray-600 hover:text-gray-400'}`}
+              >
+                EN
+              </Link>
+            </div>
 
-          {/* Language Selector - Centered */}
-          <div className="flex items-center gap-4 absolute left-1/2 -translate-x-1/2">
-            <Link
-              to="/"
-              className={`text-xs uppercase tracking-widest transition-colors ${locale === 'es' ? 'text-white' : 'text-gray-600 hover:text-gray-400'}`}
-            >
-              ES
-            </Link>
-            <span className="text-gray-700">|</span>
-            <Link
-              to="/en"
-              className={`text-xs uppercase tracking-widest transition-colors ${locale === 'en' ? 'text-white' : 'text-gray-600 hover:text-gray-400'}`}
-            >
-              EN
-            </Link>
+            <p className="text-xs text-gray-600">{t.contact.location}</p>
           </div>
-
-          <p className="text-xs text-gray-600">{t.contact.location}</p>
         </motion.footer>
       </div>
     </section>

@@ -98,6 +98,7 @@ export interface Translations {
     question: string
     cta: string
     directLabel: string
+    tagline: string
     footer: string
     location: string
     languageLabel: string
