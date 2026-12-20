@@ -1,0 +1,17 @@
+import { useState, useEffect } from 'react'
+
+export function useFooterVisible() {
+  const [footerVisible, setFooterVisible] = useState(false)
+
+  useEffect(() => {
+    const footer = document.querySelector('footer')
+    if (!footer) return
+
+    const observer = new IntersectionObserver(([entry]) => setFooterVisible(entry.isIntersecting))
+    observer.observe(footer)
+
+    return () => observer.disconnect()
+  }, [])
+
+  return footerVisible
+}

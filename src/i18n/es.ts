@@ -216,6 +216,7 @@ export const es: Translations = {
     question: '¿CREES QUE EL\nMARKETING DE TU\nEMPRESA PODRÍA\nSER MEJOR?',
     cta: 'ESCRÍBEME Y LO DESCUBRIMOS JUNTOS',
     directLabel: 'Encuéntrame en',
+    tagline: 'Un tudelano que busca su sitio en el mundo. Sigo buscando...',
     footer: `© ${new Date().getFullYear()} Ignacio Goñi González. Todos los derechos reservados.`,
     location: 'Madrid / España',
     languageLabel: 'Idioma',
